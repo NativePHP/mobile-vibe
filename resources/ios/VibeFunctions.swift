@@ -48,6 +48,16 @@ enum VibeFunctions {
         }
     }
 
+    /// The live connection's socket ID, for X-Socket-ID / toOthers().
+    class SocketId: BridgeFunction {
+        func execute(parameters: [String: Any]) throws -> [String: Any] {
+            guard let socketId = EchoClient.shared.socketId() else {
+                return BridgeResponse.success(data: [:])
+            }
+            return BridgeResponse.success(data: ["socket_id": socketId])
+        }
+    }
+
     /// Send a client event (client-*) to the other subscribers of a channel.
     class Trigger: BridgeFunction {
         func execute(parameters: [String: Any]) throws -> [String: Any] {

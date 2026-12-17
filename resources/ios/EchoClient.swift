@@ -143,6 +143,11 @@ final class EchoClient: NSObject, PusherDelegate {
         }
     }
 
+    func socketId() -> String? {
+        lock.lock(); defer { lock.unlock() }
+        return pusher?.connection.socketId
+    }
+
     /// Update the bearer token on the live connection (token refresh / re-login).
     func setAuthToken(_ token: String) {
         lock.lock(); defer { lock.unlock() }

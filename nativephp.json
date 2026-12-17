@@ -46,6 +46,12 @@
             "android": "com.nativephp.plugins.vibe.VibeFunctions.Trigger",
             "ios": "VibeFunctions.Trigger",
             "description": "Send a client event (client-*) to other subscribers of a channel"
+        },
+        {
+            "name": "Vibe.SocketId",
+            "android": "com.nativephp.plugins.vibe.VibeFunctions.SocketId",
+            "ios": "VibeFunctions.SocketId",
+            "description": "Get the socket ID of the live connection, for X-Socket-ID / toOthers()"
         }
     ],
     "android": {

@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Facade;
  * @method static \NativePHP\Vibe\PendingSubscription subscribe(string $channel)
  * @method static void unsubscribe(string $channel)
  * @method static void trigger(string $channel, string $event, array $data = [])
+ * @method static string|null socketId()
  * @method static void resolveTokenUsing(\Closure $resolver)
  * @method static void withToken(string $token)
  *

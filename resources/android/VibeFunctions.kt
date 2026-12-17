@@ -178,6 +178,9 @@ private object VibeEchoClient {
     }
 
     @Synchronized
+    fun socketId(): String? = pusher?.connection?.socketId
+
+    @Synchronized
     fun setAuthToken(token: String) {
         authToken = token
         authorizer?.setHeaders(authHeaders(token))
@@ -294,6 +297,14 @@ object VibeFunctions {
             val token = parameters["token"] as? String ?: ""
             VibeEchoClient.setAuthToken(token)
             return BridgeResponse.success(mapOf("updated" to true))
+        }
+    }
+
+    /** The live connection's socket ID, for X-Socket-ID / toOthers(). */
+    class SocketId(private val context: Context) : BridgeFunction {
+        override fun execute(parameters: Map<String, Any>): Map<String, Any> {
+            val socketId = VibeEchoClient.socketId() ?: return BridgeResponse.success(emptyMap())
+            return BridgeResponse.success(mapOf("socket_id" to socketId))
         }
     }
 
