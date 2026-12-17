@@ -151,6 +151,21 @@ class Vibe
     }
 
     /**
+     * The live connection's socket ID, or null before it has connected.
+     * Send it as the X-Socket-ID header so broadcast(...)->toOthers() skips this device.
+     */
+    public function socketId(): ?string
+    {
+        if (! function_exists('nativephp_call')) {
+            return null;
+        }
+
+        $result = json_decode(nativephp_call('Vibe.SocketId', '{}') ?: '', true);
+
+        return $result['socket_id'] ?? null;
+    }
+
+    /**
      * Unsubscribe the native socket from a channel (refcounted native-side; the
      * channel actually closes when the last subscriber leaves).
      */

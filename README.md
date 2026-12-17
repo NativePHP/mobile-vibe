@@ -135,6 +135,16 @@ $room = Vibe::presence('room.1')
 $room->whisper('typing', ['name' => $this->name]);   // sender doesn't receive its own whisper
 ```
 
+## Skipping the sender with `toOthers()`
+
+Send `Vibe::socketId()` as the `X-Socket-ID` header, and Laravel's `broadcast(...)->toOthers()` skips this device, just like Echo's `socketId()`:
+
+```php
+Http::withToken($token)
+    ->withHeaders(array_filter(['X-Socket-ID' => Vibe::socketId()]))
+    ->post($url, ['body' => $body]);
+```
+
 ## Connection lifecycle & errors
 
 ```php
